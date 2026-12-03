@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mental Offload · Get yours</title>
+<meta name="description" content="Don’t keep anything in your head anymore. One place to put down everything you’re holding. Get Mental Offload for Claude: $37 until 15 December.">
+<meta property="og:title" content="Mental Offload · Get yours">
+<meta property="og:description" content="Don’t keep anything in your head anymore. For mums running out of mental space.">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400..600&family=Caveat:wght@500..700&display=swap">
+<style>
+/* Mental Offload look: off-white, one forest green accent, soft area colours, Fraunces with one italic word, Inter for everything else. */
+:root{
+  --bg:#FAF8F5; --card:#FFFDFA; --ink:#23201D; --sub:#645D56; --faint:#8C847B;
+  --line:#ECE5DB; --line2:#F0EBE4; --beige:#EEEAE4; --outline:#CFC7BC;
+  --green:#2F5446; --green-soft:#C9D9CF; --butter:#F5EBCF;
+  --work:#DDE6DA; --kids:#DCE5EC; --you:#F0DFD8; --home:#F1E6D0; --health:#E9E0EC;
+  --display:'Fraunces',Georgia,serif; --body:'Inter',system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--green)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eb{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+h1 i,h2 i,h3 i{font-style:italic}
+.sub{color:var(--sub)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:26px;border:none;background:var(--green);color:#fff;font:inherit;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:#264538}
+.btn:focus-visible,input:focus-visible,.opt input:focus-visible+span{outline:2px solid var(--green);outline-offset:3px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:22px}
+.mark{font-family:var(--display);font-size:22px}
+.mark i{font-style:italic}
+.top a.small{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--outline);border-radius:18px;padding:7px 14px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:"head media" "bio media";column-gap:56px;row-gap:28px;align-items:start;padding-block:28px 64px}
+.hero-head{grid-area:head;align-self:end}
+.hero-bio{grid-area:bio}
+.hero-media{grid-area:media;align-self:center}
+.hero h1{font-size:clamp(46px,6.4vw,74px);line-height:1.02;letter-spacing:-1.5px;margin-top:16px}
+.nw{white-space:nowrap}
+.offsw{display:inline-flex;align-items:center;gap:.08em;height:.92em;padding:0 .26em 0 .13em;margin:0 .02em;border-radius:.46em;background:var(--ink);color:#fff;vertical-align:-.04em;line-height:1}
+.offsw .knob{box-sizing:border-box;width:.6em;height:.68em;border-radius:50%;border:solid #fff;border-width:.05em .1em;flex:none;transform:translateY(-.02em)}
+.offsw .w{font-size:.86em;letter-spacing:-.01em;transform:translateY(-.04em)}
+.hero .tagline{font-family:var(--display);font-weight:400;font-size:clamp(26px,3.2vw,34px);line-height:1.15;letter-spacing:-.4px;margin:18px 0 0;text-wrap:balance}
+.hero .tagline i{font-style:italic}
+.hero p.lead{font-size:20px;line-height:1.5;color:var(--sub);max-width:30em;margin:18px 0 0}
+.hero p.lead i{font-family:var(--display);font-size:1.15em;color:var(--ink)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:22px}
+.bio p{margin:0;font-size:15.5px;line-height:1.6;color:#4E4842}
+.bio{gap:18px}
+.bio-photo{flex:none;display:block;width:150px;height:auto;aspect-ratio:4/5;border-radius:16px;object-fit:cover}
+.bio .hl{white-space:nowrap;font-family:var(--display);font-style:italic;font-weight:600;font-size:1.12em;color:var(--ink)}
+
+/* phone mock of the dashboard */
+.phone{justify-self:center;width:300px;border-radius:38px;background:#23201D;padding:9px;box-shadow:0 30px 60px -30px rgba(35,32,29,.45)}
+.screen{border-radius:30px;background:var(--bg);overflow:hidden;height:670px;display:flex;flex-direction:column}
+.p-top{padding:16px 16px 0;display:flex;justify-content:space-between;align-items:center}
+.p-top .m{font-family:var(--display);font-size:15px}
+.p-top .m i{font-style:italic}
+.p-tabs{display:flex;gap:2px;padding:8px 8px 6px;border-bottom:1px solid var(--line)}
+.p-tab{flex:1;text-align:center;font-size:7.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);padding:6px 0;border-radius:9px}
+.p-tab.on{background:var(--butter);color:var(--ink)}
+.p-body{padding:10px 13px;display:flex;flex-direction:column;gap:7px;overflow:hidden;flex:1}
+.p-eb{font-size:7.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+.p-h{font-family:var(--display);font-size:19px;line-height:1.1}
+.p-h i{font-style:italic}
+.p-txt{font-size:9.5px;color:var(--sub);line-height:1.45}
+.p-next{background:var(--green);color:#fff;border-radius:13px;padding:9px 11px}
+.p-next .k{font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--green-soft);font-weight:600}
+.p-next .t{font-size:12px;font-weight:600;margin-top:2px}
+.p-next .s{font-size:9.5px;color:var(--green-soft)}
+.p-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 9px}
+.p-row{display:flex;align-items:center;gap:7px;font-size:9.5px;padding:4px 0;border-top:1px solid var(--line2)}
+.p-row:first-of-type{border-top:none}
+.chip{display:inline-flex;align-items:center;height:14px;padding:0 5px;border-radius:4px;font-size:7px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.c-over{background:var(--you);color:#86452F}.c-today{background:var(--kids);color:#2E4A60}.c-soon{background:var(--butter);color:#6B5520}
+.p-3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.p-tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 4px;text-align:center}
+.p-tile svg{display:block;margin:0 auto}
+.p-tile .l,.p-cd .l{font-size:6px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin-top:3px;line-height:1.2}
+.p-cd{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:6px 8px}
+.p-cd b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1}
+.p-cd .l{margin-top:1px}
+.p-sm2{font-size:8.5px;margin-top:3px;line-height:1.2}
+.p-f{font-size:7.5px;color:var(--faint)}
+.p-nx{display:flex;justify-content:space-between;align-items:flex-start}
+.p-min{text-align:right;line-height:1}
+.p-min b{display:block;font-family:var(--display);font-weight:400;font-size:20px}
+.p-min span{font-size:6.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--green-soft);font-weight:600}
+.p-then{border-top:1px solid rgba(255,255,255,.18);margin-top:7px;padding-top:6px;font-size:9px;display:flex;flex-direction:column;gap:2px}
+.p-then span{display:inline-block;width:34px;color:var(--green-soft)}
+.p-sb{display:flex;justify-content:space-between;align-items:center;margin-bottom:1px}
+.p-see{font-size:8px;color:var(--sub)}
+.p-o{width:11px;height:11px;border-radius:50%;border:1.3px solid var(--outline);flex:none}
+.p-g{flex:1;min-width:0}
+.p-mail{display:flex;align-items:center;gap:8px;padding:7px 9px}
+.p-mail b{font-size:9.5px;font-weight:600;display:block}
+.p-sm{font-size:8px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-ic{width:26px;height:26px;border-radius:13px;background:var(--kids);display:flex;align-items:center;justify-content:center;flex:none}
+.p-pill{font-size:8px;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 8px;flex:none}
+.p-dock{margin:0 10px 10px;height:38px;border-radius:19px;background:var(--beige);display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 14px;font-size:10.5px;color:var(--faint)}
+.p-dock .mic{width:30px;height:30px;border-radius:15px;background:var(--green);display:flex;align-items:center;justify-content:center}
+
+/* sections */
+section{padding-block:56px}
+.sec-head{max-width:660px;margin-bottom:28px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{font-size:clamp(30px,4.2vw,42px);line-height:1.1;letter-spacing:-.5px;margin-top:10px}
+.sec-head p{color:var(--sub);font-size:17px;margin:12px 0 0}
+.sec-head p.strong{color:var(--ink);font-weight:600}
+.cta-row{margin-top:28px}
+.know-link{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--green);text-underline-offset:3px}
+
+/* what it's like now */
+.now-sec{padding-top:8px}
+.now{background:var(--green);color:#fff;border-radius:28px;padding:40px;display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start}
+.now .eb{color:var(--green-soft)}
+.now h2{font-size:clamp(30px,4.2vw,42px);line-height:1.1;letter-spacing:-.5px;margin-top:10px}
+.nowlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.nowlist li{display:flex;gap:14px;align-items:flex-start;font-family:var(--display);font-size:clamp(20px,2.3vw,24px);line-height:1.3;padding:14px 0;border-top:1px solid rgba(255,255,255,.16)}
+.nowlist li:first-child{border-top:none;padding-top:0}
+.nowlist .ok{flex:none;width:26px;height:26px;border-radius:13px;background:var(--green-soft);display:flex;align-items:center;justify-content:center;margin-top:3px}
+
+/* no more */
+.nomore{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nomore li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;font-size:17px;line-height:1.45}
+.nomore .x{flex:none;width:26px;height:26px;border-radius:13px;background:var(--you);display:flex;align-items:center;justify-content:center;margin-top:-1px}
+
+/* flow diagram, drawn like a notebook sketch */
+.flow{--hand:'Caveat','Segoe Print','Bradley Hand',cursive;display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr;align-items:center;gap:10px;margin-top:12px;font-family:var(--hand);color:var(--ink)}
+.sk{position:relative;isolation:isolate}
+.sk::before{content:"";position:absolute;inset:0;border:2px solid var(--ink);border-radius:255px 18px 225px 16px/16px 225px 18px 255px;filter:url(#rough);pointer-events:none}
+.ins{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:4px}
+.in{display:flex;align-items:center;justify-content:center;text-align:center;height:50px;font-size:25px;font-weight:600;line-height:1;padding:0 8px}
+.in::after{content:"";position:absolute;inset:7px -3px -4px 8px;background:var(--c);border-radius:40% 12px 45% 10px/12px 40% 10px 45%;z-index:-1;transform:rotate(-1.5deg);opacity:.95}
+.in:nth-child(1){transform:rotate(-2deg)}.in:nth-child(2){transform:rotate(1.5deg)}.in:nth-child(3){transform:rotate(1deg)}
+.in:nth-child(4){transform:rotate(-1.5deg)}.in:nth-child(5){transform:rotate(-1deg)}.in:nth-child(6){transform:rotate(2deg)}
+.fa{display:flex;justify-content:center;color:var(--ink)}
+.fa svg{width:64px;height:40px;filter:url(#rough)}
+.fcal{padding:14px 16px 16px;transform:rotate(-.6deg)}
+.fcal .ttl,.fsch .ttl{font-size:26px;font-weight:700;line-height:1}
+.fcal .ttl span,.fsch .ttl span{background:linear-gradient(transparent 58%,var(--butter) 58%,var(--butter) 92%,transparent 92%)}
+.mini{display:grid;grid-template-columns:repeat(5,1fr);margin-top:12px;height:128px;position:relative}
+.mini div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 4px;border-left:1.5px solid rgba(35,32,29,.55)}
+.mini div:first-child{border-left:none}
+.mini b{font-size:20px;font-weight:700;line-height:1}
+.mini i{display:block;width:100%;border-radius:6px 3px 7px 4px;border:1.5px solid rgba(35,32,29,.7);background:var(--c);transform:rotate(var(--r,-2deg))}
+.fsch{padding:16px 18px;transform:rotate(.7deg);background:var(--card)}
+.fsch .ttl span{background:linear-gradient(transparent 58%,var(--green-soft) 58%,var(--green-soft) 92%,transparent 92%)}
+.fsch .r{display:flex;gap:12px;font-size:23px;line-height:1.15;padding:5px 0;border-bottom:1.5px dashed rgba(35,32,29,.25)}
+.fsch .r:first-of-type{margin-top:10px}
+.fsch .r span{width:52px;flex:none;color:var(--green);font-weight:700}
+.fsch .rem{margin-top:10px;font-size:21px;color:#86452F;display:flex;gap:8px;align-items:center}
+.fsch .rem svg{flex:none}
+
+/* rhythm */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.feat .shot{background:var(--c);padding:20px 20px 0}
+.feat .shot img{display:block;width:100%;height:auto;aspect-ratio:780/840;object-fit:cover;object-position:top;border-radius:14px 14px 0 0;box-shadow:0 0 0 1px rgba(35,32,29,.08),0 12px 24px -16px rgba(35,32,29,.45)}
+.feat .fb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line)}
+.feat h3{font-size:22px;line-height:1.2}
+.feat p{margin:0;color:var(--sub);font-size:15.5px}
+
+/* techy + how it works */
+.techy{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.techy .sec-head{margin-bottom:0}
+.how .eb{margin-bottom:12px}
+.know{display:flex;flex-direction:column;gap:10px}
+.know > div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.know span.t{flex:none;width:22px;height:22px;border-radius:11px;background:var(--green);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.know p{margin:0;color:#4E4842;font-size:15.5px}
+
+/* other-tools drop-down and questions share one look */
+.alt{max-width:640px;margin:18px auto 0}
+.alt summary,.qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card);font-weight:600;font-size:16px}
+.alt summary::-webkit-details-marker,.qa summary::-webkit-details-marker{display:none}
+.alt summary svg,.qa summary svg{flex:none;transition:transform .2s}
+.alt[open] summary,.qa[open] summary{border-radius:18px 18px 0 0;border-bottom-color:transparent}
+.alt[open] summary svg,.qa[open] summary svg{transform:rotate(180deg)}
+.alt summary:focus-visible,.qa summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.alt .alt-box{border-radius:0 0 18px 18px;border-top:none;padding-top:4px;max-width:none}
+.alt .alt-box p.sub{margin-top:0}
+#other{scroll-margin-top:24px}
+.faq{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.qa-a{background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 18px 18px;padding:0 22px 18px;color:#4E4842}
+.qa-a p{margin:0}
+
+/* closing */
+.closing{text-align:center;padding-block:72px 40px}
+.closing h2{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.5px}
+.closing p{font-size:18px;color:var(--sub);margin:12px 0 26px}
+
+/* offer */
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.pricetag{font-size:15px;color:var(--sub)}
+.pricetag s{color:var(--faint)}
+.pricetag b{font-family:var(--display);font-weight:600;font-size:22px;color:var(--ink)}
+.buy{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.buy-price{text-align:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.buy-price .was{color:var(--faint);text-decoration:line-through;font-size:18px}
+.buy-price .pnow{font-family:var(--display);font-size:64px;line-height:1}
+.buy-price .until{font-family:var(--display);font-style:italic;font-size:22px;color:#86452F;margin-top:6px}
+.buy-price .once{font-size:14px;color:var(--sub);margin-top:10px}
+.incl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.incl li{display:flex;gap:12px;align-items:flex-start}
+.incl span.t{flex:none;width:22px;height:22px;border-radius:11px;background:var(--green);display:flex;align-items:center;justify-content:center;margin-top:2px}
+.incl b{font-weight:600}
+.incl p{margin:2px 0 0;color:var(--sub);font-size:15px}
+.buy-btn{width:100%;height:58px;font-size:17px}
+.full{display:none}
+body.after-deal .deal{display:none}
+body.after-deal .full{display:revert}
+#buy{scroll-margin-top:12px}
+
+/* form */
+.join{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px;max-width:640px;margin:0 auto}
+.join h2{font-size:clamp(30px,4vw,40px);line-height:1.1;margin-top:10px}
+.join p.sub{margin:0 0 22px}
+form{display:flex;flex-direction:column;gap:18px}
+label.f{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:600}
+input[type=text],input[type=email]{height:52px;border-radius:14px;border:1px solid var(--outline);background:var(--bg);padding:0 16px;font:inherit;font-size:16px;color:var(--ink)}
+fieldset{border:none;margin:0;padding:0}
+legend{font-size:14px;font-weight:600;margin-bottom:9px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--outline);font-size:15px;cursor:pointer;background:var(--card)}
+.opt input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-note{font-size:13px;color:var(--faint);margin:0}
+.msg{font-size:15px;min-height:22px;margin:0}
+.msg.err{color:#B4553B}
+.done{display:none;text-align:center;padding:12px 0}
+.done h3{font-size:30px;margin-top:6px}
+.done p{color:var(--sub)}
+.join.ok form,.join.ok .before{display:none}
+.join.ok .done{display:block}
+
+footer{padding-block:40px 56px;color:var(--faint);font-size:13.5px;text-align:center}
+footer .mark{font-size:18px;color:var(--ink);display:block;margin-bottom:6px}
+
+/* phone width */
+@media (max-width:860px){
+  .now{grid-template-columns:1fr;gap:20px;padding:28px 24px}
+  .hero-bio{display:flex;flex-direction:column;align-items:flex-start}
+  .hero-bio .btn,.hero-bio .hero-cta{order:-1;margin-bottom:22px}
+  .hero-cta .btn{margin-bottom:0}
+  .hero-bio .bio{margin-bottom:0}
+  .hero{grid-template-columns:1fr;grid-template-areas:"head" "media" "bio";row-gap:32px;padding-block:8px 40px}
+  .hero-media{justify-self:center}
+  .grid{grid-template-columns:1fr 1fr}
+  .techy{grid-template-columns:1fr;gap:24px}
+  .flow{grid-template-columns:1fr;max-width:420px}
+  .fa svg{transform:rotate(90deg);width:56px;height:36px}
+}
+@media (max-width:560px){
+  .buy{padding:26px 20px;border-radius:22px}
+  section{padding-block:40px}
+  .grid,.nomore{grid-template-columns:1fr}
+  .bio{flex-direction:column}
+  .bio-photo{width:100%;aspect-ratio:4/3;object-position:50% 40%}
+  .join{padding:24px 20px;border-radius:22px}
+  .phone{width:280px}
+  .screen{height:660px}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="mark">Mental <i>Offload</i></div>
+  <a class="small" href="#buy">Get yours</a>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div class="hero-head">
+    <div class="eb">For mums running out of mental space</div>
+    <h1 aria-label="Mental Offload system">Mental <span class="nw"><span class="offsw" aria-hidden="true"><span class="knob"></span><span class="w">ff</span></span>load</span> system</h1>
+    <h2 class="tagline">Don’t keep anything in your head <i>anymore.</i></h2>
+    <p class="lead">One place to put down everything you’re holding.</p>
+  </div>
+
+  <div class="hero-bio">
+    <div class="bio">
+      <img class="bio-photo" src="/waitlist/img/olga.jpg" alt="Olga on the porch with her toddler and her dog" width="640" height="800">
+      <p>Hi, I’m Olga, a toddler mum building a business in about 20 hours a week. I built this for me. I didn’t plan to launch a digital product. I was working on my consulting and my community. I needed more mental space and focus. So I built this Mental Offload system to make my own life easier. Then I realised it is <b class="hl">life-changing</b>, and I had to share it with other mums.</p>
+    </div>
+    <div class="hero-cta"><a class="btn" href="#buy">Get yours</a><span class="pricetag deal"><s>$49</s> <b>$37</b> until 15 December</span><span class="pricetag full"><b>$49</b></span></div>
+  </div>
+
+  <!-- The demo video goes here when it's ready (30 to 60s: "out of nappies" landing in Shopping, then the brief and the week).
+       Until then, the phone shows the Home screen. -->
+  <div class="phone hero-media" aria-label="A preview of the Mental Offload home screen" role="img">
+    <div class="screen">
+      <div class="p-top"><div class="m">Mental <i>Offload</i></div><div style="font-size:9px;border:1px solid var(--outline);border-radius:10px;padding:3px 8px">Edit</div></div>
+      <div class="p-tabs"><div class="p-tab on">Home</div><div class="p-tab">Today</div><div class="p-tab">Week</div><div class="p-tab">Money</div><div class="p-tab">Life</div></div>
+      <div class="p-body">
+        <div class="p-eb">Saturday · 21 November</div>
+        <div class="p-h">Good morning, <i>Olga</i></div>
+        <div class="p-txt">Swimming at 9, then a free stretch until weekly planning at 2:30. Mia's party is a week away.</div>
+        <div class="p-next">
+          <div class="p-nx"><div><div class="k">Next · 9:00 · Kids</div><div class="t">Swimming lessons</div></div><div class="p-min"><b>40</b><span>min</span></div></div>
+          <div class="p-then"><div class="k">Then</div><div><span>2:30</span>Weekly planning</div><div><span>4:00</span>Playdate at Zoe's</div></div>
+        </div>
+        <div class="p-card">
+          <div class="p-sb"><div class="p-eb">Due soon</div><div class="p-see">See all 5</div></div>
+          <div class="p-row"><span class="p-o" aria-hidden="true"></span><span class="p-g">Pay school fees</span><span class="chip c-over">Overdue</span></div>
+          <div class="p-row"><span class="p-o" aria-hidden="true"></span><span class="p-g">Sign the excursion form</span><span class="chip c-today">Today</span></div>
+          <div class="p-row"><span class="p-o" aria-hidden="true"></span><span class="p-g">Swimming term fee</span><span class="chip c-soon">Soon</span></div>
+        </div>
+        <div class="p-card p-mail">
+          <span class="p-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span>
+          <div class="p-g"><b>From your email · 2 to check</b><div class="p-sm">Book parent-teacher slot, Excursion $25</div></div>
+          <span class="p-pill">Review</span>
+        </div>
+        <div class="p-eb">Coming up</div>
+        <div class="p-3">
+          <div class="p-cd"><b>7</b><div class="l">Days</div><div class="p-sm2">Mia's party</div><div class="p-f">Sat 28 Nov</div></div>
+          <div class="p-cd"><b>12</b><div class="l">Days</div><div class="p-sm2">School concert</div><div class="p-f">Thu 3 Dec</div></div>
+          <div class="p-cd"><b>25</b><div class="l">Days</div><div class="p-sm2">Last day of term</div><div class="p-f">Wed 16 Dec</div></div>
+        </div>
+        <div class="p-3">
+          <div class="p-tile"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5" fill="none" stroke="#EEEAE4" stroke-width="4"/><circle cx="20" cy="20" r="16.5" fill="none" stroke="#C98F7B" stroke-width="4" stroke-dasharray="18.7 103.7" stroke-dashoffset="0.0" transform="rotate(-90 20 20)"/><circle cx="20" cy="20" r="16.5" fill="none" stroke="#86A3BC" stroke-width="4" stroke-dasharray="18.7 103.7" stroke-dashoffset="-20.7" transform="rotate(-90 20 20)"/><circle cx="20" cy="20" r="16.5" fill="none" stroke="#CBAA72" stroke-width="4" stroke-dasharray="60.2 103.7" stroke-dashoffset="-41.5" transform="rotate(-90 20 20)"/><text x="20" y="24.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13" fill="#23201D">5</text></svg><div class="l">What needs you</div></div>
+          <div class="p-tile"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5" fill="none" stroke="#EEEAE4" stroke-width="4"/><circle cx="20" cy="20" r="16.5" fill="none" stroke="#2F5446" stroke-width="4" stroke-linecap="round" stroke-dasharray="64.3 104" transform="rotate(-90 20 20)"/><text x="20" y="23.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="9.5" fill="#23201D">$312</text></svg><div class="l">Spent this week</div></div>
+          <div class="p-tile"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5" fill="none" stroke="#EEEAE4" stroke-width="4"/><circle cx="20" cy="20" r="16.5" fill="none" stroke="#C98F7B" stroke-width="4" stroke-linecap="round" stroke-dasharray="39.4 104" transform="rotate(-90 20 20)"/><text x="20" y="23.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="9.5" fill="#23201D">1h30</text></svg><div class="l">Free time today</div></div>
+        </div>
+      </div>
+      <div class="p-dock"><span>Drop a thought, or ask</span><span class="mic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></span></div>
+    </div>
+  </div>
+</div>
+
+<section class="nomore-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>No <i>more…</i></h2>
+    </div>
+    <ul class="nomore">
+      <li><span class="x"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#86452F" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>No more “how to talk to your husband about your mental load”.</li>
+      <li><span class="x"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#86452F" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>No more “30 organisation tips” that only add to the overwhelm.</li>
+      <li><span class="x"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#86452F" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>No more 10 apps for every little thing.</li>
+      <li><span class="x"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#86452F" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>No more making lists.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="now-sec">
+  <div class="wrap">
+    <div class="now">
+      <div class="now-head">
+        <div class="eb">What changed for me</div>
+        <h2>What it’s like <i>now.</i></h2>
+      </div>
+      <ul class="nowlist">
+        <li><span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>I don’t keep anything in my head.</li>
+        <li><span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>There’s a list for everything, but I didn’t write them.</li>
+        <li><span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>I don’t overplan, but I get more done.</li>
+        <li><span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>I’m not overbooked.</li>
+        <li><span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Changing the schedule when everything goes to shit is easier now.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <div class="wrap">
+    <div class="stray">
+      <div class="sec-head">
+        <h2>Any stray thought, even half-formed, <i>goes in here.</i></h2>
+        <p>Emails, to-dos, goals, the meal plan, chores, that thing you remembered in the shower. It all goes in, and it turns into a realistic schedule, with reminders when you need them.</p>
+        <p>No more losing a thought halfway because someone interrupted you. You can get it back later.</p>
+        <p class="strong">Nothing falls through the cracks. Mental Offload never forgets.</p>
+      </div>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+    </svg>
+    <div class="flow" role="img" aria-label="Emails, to-dos, goals, the meal plan, chores and stray thoughts flow into your calendar, which becomes a realistic schedule.">
+      <div class="ins">
+        <span class="in sk" style="--c:var(--kids)">Emails</span>
+        <span class="in sk" style="--c:var(--butter)">To-dos</span>
+        <span class="in sk" style="--c:var(--you)">Goals</span>
+        <span class="in sk" style="--c:var(--home)">Meal plan</span>
+        <span class="in sk" style="--c:var(--work)">Chores</span>
+        <span class="in sk" style="--c:var(--health)">Stray thoughts</span>
+      </div>
+      <div class="fa"><svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 23c9-6 19-9 29-7s18 4 27-1"/><path d="M48 7c4 3 8 6 11 8-4 2-8 5-11 9"/></svg></div>
+      <div class="fcal sk">
+        <div class="ttl"><span>Your calendar</span></div>
+        <div class="mini">
+          <div><b>M</b><i style="--c:var(--kids);height:24px"></i><i style="--c:var(--butter);height:32px;--r:1.5deg"></i></div>
+          <div><b>T</b><i style="--c:var(--work);height:20px;--r:2deg"></i><i style="--c:var(--home);height:28px"></i></div>
+          <div><b>W</b><i style="--c:var(--you);height:38px;--r:-1deg"></i><i style="--c:var(--kids);height:18px;--r:2.5deg"></i></div>
+          <div><b>T</b><i style="--c:var(--butter);height:22px;--r:1deg"></i><i style="--c:var(--health);height:26px;--r:-2.5deg"></i></div>
+          <div><b>F</b><i style="--c:var(--home);height:30px;--r:-1.5deg"></i><i style="--c:var(--work);height:16px;--r:2deg"></i></div>
+        </div>
+      </div>
+      <div class="fa"><svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 23c9-6 19-9 29-7s18 4 27-1"/><path d="M48 7c4 3 8 6 11 8-4 2-8 5-11 9"/></svg></div>
+      <div class="fsch sk">
+        <div class="ttl"><span>A realistic schedule</span></div>
+        <div class="r"><span>8:30</span>School run</div>
+        <div class="r"><span>10:00</span>Focus work, 2 hours</div>
+        <div class="r"><span>3:00</span>Excursion form, then pick-up</div>
+        <div class="r"><span>5:30</span>Dinner: pasta bake</div>
+        <div class="rem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#86452F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5c1-1 1.5-2.6 1.5-5.5a4.5 4.5 0 0 1 9 0c0 2.9.5 4.5 1.5 5.5z"/><path d="M10 19.5a2.1 2.1 0 0 0 4 0"/></svg>Thursday: buy nappies</div>
+      </div>
+    </div>
+    <div class="cta-row"><a class="btn" href="#buy">Get yours</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Rhythm and <i>routines</i></h2>
+    </div>
+    <div class="grid">
+      <div class="feat"><div class="shot" style="--c:var(--butter)"><img src="/waitlist/img/brief.png" alt="The Home screen: a morning brief and what is next today" width="780" height="940" loading="lazy"></div><div class="fb"><h3>Daily <i>briefing</i></h3><p>What’s actually on today.</p></div></div>
+      <div class="feat"><div class="shot" style="--c:var(--kids)"><img src="/waitlist/img/week.png" alt="The Week screen: next week at a glance" width="780" height="940" loading="lazy"></div><div class="fb"><h3>Weekly <i>plan</i></h3><p>The week sorted before it starts.</p></div></div>
+      <div class="feat"><div class="shot" style="--c:var(--you)"><img src="/waitlist/img/goal.png" alt="A goal with its tasks" width="780" height="940" loading="lazy"></div><div class="fb"><h3>Goals in <i>one place</i></h3><p>Next to everything else, not in a forgotten notebook.</p></div></div>
+    </div>
+    <div class="cta-row"><a class="btn" href="#buy">Get yours</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap techy">
+    <div class="sec-head">
+      <h2>You don’t need to be <i>techy.</i></h2>
+      <p>Mental Offload runs on Claude, but you don’t need to know anything about AI. If you can send a text, you can set it up. I walk you through every step.</p>
+    </div>
+    <div class="how">
+      <div class="eb">How it works</div>
+      <div class="know">
+        <div><span class="t"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><p>Set up in one evening, in small chunks: an hour or two in total, all at once or bit by bit.</p></div>
+        <div><span class="t"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><p>Runs on Claude, so you’ll need a paid Claude plan.</p></div>
+        <div><span class="t"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><p>Not on Claude? <a href="#other">Tell me what you’d prefer</a> (ChatGPT, Muse or a stand-alone app). I have plans to extend it.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="buy">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eb">Get yours</div>
+      <h2>Your Mental Offload system, <i>ready tonight.</i></h2>
+    </div>
+    <div class="buy">
+      <div class="buy-price">
+        <div class="deal"><div class="was">$49</div><div class="pnow">$37</div><div class="until">until 15 December</div></div>
+        <div class="full"><div class="pnow">$49</div></div>
+        <div class="once">One payment. No subscription.</div>
+      </div>
+      <ul class="incl">
+          <li><span class="t"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Your own Mental Offload dashboard</b><p>Home, Today, Week, Money, Life, Lists and Meals, made for you inside your Claude account.</p></div></li>
+          <li><span class="t"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>The Mental Offload skill for Claude</b><p>Drop any thought in the chat and it files it, plans your day and week, and keeps your lists.</p></div></li>
+          <li><span class="t"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Setup in small steps</b><p>Claude walks you through it, an hour or two in total, all at once or bit by bit.</p></div></li>
+          <li><span class="t"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Every update in December and January</b><p>Free, as I keep adding to it.</p></div></li>
+      </ul>
+      <!-- CHECKOUT: put the Kit product link in this href. -->
+      <a class="btn buy-btn" id="checkout" href="#buy">Get Mental Offload<span class="deal"> · $37</span><span class="full"> · $49</span></a>
+      <p class="form-note">Runs inside Claude, so you’ll need a paid Claude plan. After you pay, you get an email with your download and how to add it to Claude.</p>
+    </div>
+
+    <details class="alt" id="other">
+      <summary><span>What if I don't use Claude?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="join alt-box">
+        <div class="before">
+          <p class="sub">I have a plan to bring Mental Offload to other tools too. Tell me which one you use, and I'll let you know when it's ready for you.</p>
+        </div>
+        <form id="otherForm" novalidate>
+          <label class="f" for="o_first_name">First name
+            <input id="o_first_name" name="first_name" type="text" autocomplete="given-name" maxlength="60">
+          </label>
+          <label class="f" for="o_email">Email
+            <input id="o_email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@example.com">
+          </label>
+          <fieldset>
+            <legend>What would you like it to run on?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="system" value="chatgpt" checked><span>ChatGPT</span></label>
+              <label class="opt"><input type="radio" name="system" value="muse"><span>Muse</span></label>
+              <label class="opt"><input type="radio" name="system" value="app"><span>A stand-alone app</span></label>
+              <label class="opt"><input type="radio" name="system" value="else"><span>Something else</span></label>
+            </div>
+          </fieldset>
+          <input type="hidden" name="list" value="other">
+          <div class="hp" aria-hidden="true"><label for="o_website">Leave this empty</label><input id="o_website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <button class="btn" type="submit">Keep me posted</button>
+          <p class="msg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="done">
+          <div class="eb">Noted</div>
+          <h3>Thank you<span class="doneName"></span>. <i>I'll be in touch.</i></h3>
+          <p>You'll hear from me when Mental Offload is ready for the tool you use.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><i>Questions</i></h2>
+    </div>
+    <div class="faq">
+      <details class="qa">
+        <summary><span>How do I get it after I pay?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="qa-a"><p>You get an email with your download and a short guide. You add it to Claude once, then Claude walks you through the setup.</p></div>
+      </details>
+      <details class="qa">
+        <summary><span>Do I need a paid Claude plan?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="qa-a"><p>Yes, for now. Mental Offload runs inside Claude.</p></div>
+      </details>
+      <details class="qa">
+        <summary><span>How long does setup take?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="qa-a"><p>About an evening. It’s set up in small chunks, so you can do it all at once or spread it over a few nights.</p></div>
+      </details>
+      <details class="qa">
+        <summary><span>Is my family’s information private?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="qa-a"><p>Everything lives in your own Claude account.</p></div>
+      </details>
+      <details class="qa">
+        <summary><span>What if I’m not techy?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="qa-a"><p>You don’t need to be. If you can send a text, you can do this.</p></div>
+      </details>
+      <details class="qa">
+        <summary><span>What if I’m not on Claude?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="qa-a"><p>Tell me what you use. I’m planning other versions, and what people ask for decides which comes first.</p><a class="know-link" href="#other">Tell me what you use</a></div>
+      </details>
+      <details class="qa">
+        <summary><span>What happens after 15 December?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="qa-a"><p>The price goes back to $49. Everyone who buys gets every update in December and January for free.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Finally, someone who <i>gets it.</i></h2>
+    <p>Built by a mum who was carrying it all too.</p>
+    <a class="btn" href="#buy">Get yours</a>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <span class="mark">Mental <i>Offload</i></span>
+  Made by Olga.
+</footer>
+
+<script>
+(function(){
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  function wire(form){
+    var box = form.closest('.join');
+    var msg = form.querySelector('.msg');
+    var btn = form.querySelector('button[type=submit]');
+    function say(t, err){ msg.textContent = t; msg.className = 'msg' + (err ? ' err' : ''); }
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = form.email.value.trim();
+      var first = form.first_name.value.trim();
+      var picked = form.querySelector('input[name=system]:checked');
+      var system = picked ? picked.value : 'claude';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Please check your email address.', true); form.email.focus(); return; }
+      btn.disabled = true; say('Adding you to the list...');
+      function success(){
+        box.querySelector('.doneName').textContent = first ? ', ' + first : '';
+        box.classList.add('ok');
+        box.scrollIntoView({block:'center'});
+      }
+      if (local) { setTimeout(success, 400); return; }
+      fetch('/api/subscribe', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: email, first_name: first, system: system, list: form.list.value, website: form.website.value})
+      }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok: r.ok, j: j}; }); })
+        .then(function(res){
+          if (res.ok) { success(); }
+          else { say(res.j.error || 'Something went wrong. Please try again in a minute.', true); btn.disabled = false; }
+        })
+        .catch(function(){ say('No connection. Please try again in a minute.', true); btn.disabled = false; });
+    });
+  }
+  // After 15 December (end of day, Sydney time) the page shows $49.
+  if (Date.now() > Date.parse('2026-12-15T23:59:59+11:00')) document.body.classList.add('after-deal');
+  wire(document.getElementById('otherForm'));
+
+  // "What if I don't have Claude?" links open the second sign-up.
+  var other = document.getElementById('other');
+  document.querySelectorAll('a[href="#other"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      other.open = true;
+      other.scrollIntoView({block:'start'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
