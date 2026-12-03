@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Life dashboard: home v2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=Inter:wght@400..600&amp;display=swap">
+<style>
+body{margin:0}
+.scr{width:390px;box-sizing:border-box;background:#FAF8F5;color:#23201D;font-family:'Inter',system-ui,sans-serif;font-size:14.5px;line-height:1.4;padding:56px 18px 24px;display:flex;flex-direction:column;gap:16px}
+.eb{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#645D56}
+.h1{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:34px;line-height:38px;letter-spacing:-.6px}
+.h2{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:26px;line-height:30px;letter-spacing:-.4px}
+.h3{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:19px;line-height:24px}
+.h1 i,.h2 i,.h3 i{font-style:italic}
+.sub{color:#645D56}.faint{color:#8C847B}.sm{font-size:12.5px}.xs{font-size:11.5px}
+.card{background:#FFFDFA;border:1px solid #ECE5DB;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.tile{background:#FFFDFA;border:1px solid #ECE5DB;border-radius:18px;padding:12px 8px 11px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.tile.hl{background:#F5EBCF;border:1.5px solid #23201D}
+.tl{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#645D56;line-height:12px}
+.big{font-family:'Fraunces',Georgia,serif;font-size:24px;line-height:26px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px}
+.app{display:flex;flex-direction:column;align-items:center;gap:7px}
+.ic{position:relative;width:54px;height:54px;border-radius:17px;display:flex;align-items:center;justify-content:center;border:1px solid #ECE5DB;background:#FFFFFF}
+.ic.sel{border:1.5px solid #23201D}
+.badge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#23201D;color:#fff;font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.badge.dot{background:#B98676}
+.chip{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:5px;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.c-over{background:#F0DFD8;color:#86452F}.c-today{background:#DCE5EC;color:#2E4A60}.c-input{background:#F5EBCF;color:#6B5520}.c-wait{background:#EEEAE4;color:#645D56}
+.circle{flex:none;width:20px;height:20px;border-radius:10px;border:1.5px solid #8C847B;box-sizing:border-box}
+.item{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-top:1px solid #F0EBE4}
+.item:first-child{border-top:none;padding-top:2px}
+.item .t{font-weight:500}
+.pill{display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:16px;border:1px solid #CFC7BC;font-size:12.5px;white-space:nowrap}
+.pill.on{background:#23201D;border-color:#23201D;color:#fff}
+.pill.g{background:#2F5446;border-color:#2F5446;color:#fff}
+.bar{height:8px;border-radius:4px;background:#EEEAE4;overflow:hidden}
+.fill{height:100%;border-radius:4px}
+.wl{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:21px}
+.dotl{display:flex;gap:10px;align-items:flex-start}
+.dotl::before{content:"";flex:none;width:7px;height:7px;border-radius:4px;background:#B98676;margin-top:7px}
+.capture{display:flex;align-items:center;gap:10px;height:56px;padding:0 6px 0 20px;border-radius:28px;background:#EEEAE4}
+.capture span{flex:1;color:#8C847B;font-size:15px}
+.mic{width:44px;height:44px;border-radius:22px;background:#2F5446;display:flex;align-items:center;justify-content:center}
+.tabs{display:flex;gap:2px;margin:0 -18px;padding:0 10px 8px;border-bottom:1px solid #ECE5DB}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 0 7px;border-radius:14px;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#645D56}
+.tab.on{background:#F5EBCF;color:#23201D}
+.top{display:flex;align-items:center;justify-content:space-between}
+.round{width:40px;height:40px;border-radius:20px;background:#EEEAE4;display:flex;align-items:center;justify-content:center}
+.a-work{background:#DDE6DA}.a-kids{background:#DCE5EC}.a-you{background:#F0DFD8}.a-home{background:#F1E6D0}.a-health{background:#E9E0EC}
+.tag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11px;font-weight:500;color:#4E4842}
+
+.sticky{position:sticky;top:0;z-index:5;margin:-56px -18px 0;padding:52px 18px 0;background:#FAF8F5;box-shadow:0 10px 14px -14px rgba(35,32,29,.35)}
+.tabs2{position:relative;display:flex;gap:2px;margin:10px -18px 0;padding:0 10px 8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-bottom:1px solid #ECE5DB;-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
+.tabs2::-webkit-scrollbar{display:none}
+.scr{overflow-x:clip}
+.tb{flex:none;scroll-snap-align:start;width:61px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 0 7px;border-radius:14px;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#645D56;position:relative}
+.tb.on{background:#F5EBCF;color:#23201D}
+.tb .badge{top:2px;right:8px;min-width:16px;height:16px;font-size:9.5px}
+.due{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid #ECE5DB;font-size:13.5px}
+.due:first-child{border-top:none}
+.ft{background:#FFFDFA;border:1px solid #ECE5DB;border-radius:20px;padding:14px 12px 13px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.lg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 9px;font-size:11px;color:#645D56}
+.lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+.minus{position:absolute;top:-8px;left:-8px;width:22px;height:22px;border-radius:11px;background:#23201D;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;font-weight:500;z-index:2}
+.edit{position:relative;outline:1.5px dashed #B9AFA3;outline-offset:3px;border-radius:20px}
+.grip{position:absolute;top:-11px;right:14px;color:#8C847B;background:#FAF8F5;border-radius:6px;padding:2px 3px;line-height:0}
+.dock{position:sticky;bottom:0;z-index:5;margin:auto -18px -24px;padding:10px 18px 24px;background:#FAF8F5;box-shadow:0 -10px 14px -14px rgba(35,32,29,.35)}
+.addt{border:1.5px dashed #B9AFA3;border-radius:20px;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background:transparent}
+</style>
+</helmet>
+<div class="scr" style="width:390px;min-height:1880px">
+<div class="sticky">
+  <div class="between"><div class="h3" style="font-size:21px">Mental <i>Offload</i></div><span class="pill" style="height:30px">Edit</span></div>
+  <div class="tabs2"><div class="tb on"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Home</div><div class="tb"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Today<div class="badge">2</div></div><div class="tb"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M16 14h0.5M8 17h2M12 17h2"/></svg>Week</div><div class="tb"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M16 12.5h2"/><path d="M3 9.5h18"/></svg>Money<div class="badge dot">!</div></div><div class="tb"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Life</div><div class="tb"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg>Lists<div class="badge">6</div></div><div class="tb"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/></svg>Meals</div></div>
+</div>
+<div class="" style="position:relative;display:flex;flex-direction:column;gap:10px;">
+  
+  <div class="eb">Saturday · 21 November · Weekly planning day</div>
+  <h1 class="h1">Good morning, <i>Olga</i></h1>
+  <div class="sub" style="font-size:15px;line-height:22px">Swimming at 9, then nothing fixed until weekly planning at 2:30. Mia's party is a week away and the invitations still need to go out.</div>
+</div>
+<div class="card" style="flex-direction:row;align-items:center;gap:14px;background:#2F5446;border-color:#2F5446;color:#fff;position:relative">
+  
+  <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+    <div class="between" style="align-items:flex-start"><div><div class="eb" style="color:#C9D9CF">Next · 9:00 · Kids</div><div style="font-size:17px;font-weight:500;margin-top:3px">Swimming lessons</div><div class="sm" style="color:#C9D9CF;margin-top:2px">Leave by 8:40. Towels are in the car.</div></div>
+    <div style="text-align:right"><div style="font-family:Fraunces,Georgia,serif;font-size:28px;line-height:30px">52</div><div class="tl" style="color:#C9D9CF">min</div></div></div>
+    <div style="border-top:1px solid rgba(255,255,255,.18);padding-top:10px;display:flex;flex-direction:column;gap:7px" class="sm">
+      <div class="eb" style="color:#C9D9CF">Then</div>
+      <div class="row"><span style="width:62px;color:#C9D9CF;font-variant-numeric:tabular-nums">2:30 pm</span><span>Weekly planning</span></div>
+      <div class="row"><span style="width:62px;color:#C9D9CF;font-variant-numeric:tabular-nums">5:30 pm</span><span>Cook: roast chicken</span></div>
+      <div class="row"><span style="width:62px;color:#C9D9CF;font-variant-numeric:tabular-nums">7:30 pm</span><span>Kids' bedtime</span></div>
+    </div>
+  </div>
+</div>
+<div class="card" style="gap:4px;padding:14px 14px 8px;position:relative">
+  
+  <div class="between"><div class="eb">Due soon</div><div class="xs sub">See all 9</div></div>
+  <div>
+    <div class="due" style="border-top:none"><span class="circle" style="width:18px;height:18px"></span><span class="chip c-over">Overdue</span><span style="flex:1">Pay school fees</span><span class="xs sub">Fri</span></div>
+    <div class="due"><span class="circle" style="width:18px;height:18px"></span><span class="chip c-today">Today</span><span style="flex:1">Sign the excursion form</span><span class="xs sub">Kids</span></div>
+    <div class="due"><span class="circle" style="width:18px;height:18px"></span><span class="chip c-input">Soon</span><span style="flex:1">Swimming term fee, $180</span><span class="xs sub">Tue 1 Dec</span></div>
+  </div>
+</div>
+<div class="card" style="flex-direction:row;align-items:center;gap:12px;padding:12px 14px;position:relative">
+  
+  <div style="flex:none;width:42px;height:42px;border-radius:13px;background:#DCE5EC;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></div>
+  <div style="flex:1;min-width:0"><div style="font-weight:600">From your email · 3 to check</div><div class="xs sub" style="margin-top:2px">School concert, an excursion form, the swimming fee</div></div>
+  <span class="pill on" style="height:30px">Review</span>
+</div>
+<div class="" style="position:relative;display:flex;flex-direction:column;gap:8px;">
+  
+  <div class="eb">Coming up</div>
+  <div class="grid3" style="gap:8px"><div class="card" style="padding:11px;gap:2px;border-radius:14px"><div class="big">3</div><div class="tl" style="text-align:left">Days</div><div class="xs" style="margin-top:4px">School concert</div><div class="xs faint">Tue 24 Nov</div></div><div class="card" style="padding:11px;gap:2px;border-radius:14px"><div class="big">7</div><div class="tl" style="text-align:left">Days</div><div class="xs" style="margin-top:4px">Mia turns 7</div><div class="xs faint">Sat 28 Nov</div></div><div class="card" style="padding:11px;gap:2px;border-radius:14px"><div class="big">12</div><div class="tl" style="text-align:left">Days</div><div class="xs" style="margin-top:4px">Car rego due</div><div class="xs faint">Thu 3 Dec</div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+  <div class="between"><div class="eb">Your focus</div><div class="xs sub">Tap a tile to open it</div></div>
+  <div class="grid2" style="gap:10px"><div class="ft" style="position:relative"><div style="position:relative;width:74px;height:74px;flex:none"><svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37.0" cy="37.0" r="33.00" fill="none" stroke="#C98F7B" stroke-width="8" stroke-dasharray="44.08 207.35" stroke-dashoffset="0.00" transform="rotate(-90 37.0 37.0)"/><circle cx="37.0" cy="37.0" r="33.00" fill="none" stroke="#86A3BC" stroke-width="8" stroke-dasharray="67.12 207.35" stroke-dashoffset="-46.08" transform="rotate(-90 37.0 37.0)"/><circle cx="37.0" cy="37.0" r="33.00" fill="none" stroke="#CBAA72" stroke-width="8" stroke-dasharray="90.15 207.35" stroke-dashoffset="-115.19" transform="rotate(-90 37.0 37.0)"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><div class="big" style="font-size:24px">9</div></div></div><div class="tl">What needs you</div><div class="xs sub" style="margin-top:-3px"><div class="lg" style="margin-top:2px"><span><i style="background:#C98F7B"></i>2 overdue</span><span><i style="background:#86A3BC"></i>3 today</span><span><i style="background:#CBAA72"></i>4 soon</span></div></div></div><div class="ft" style="position:relative"><div style="position:relative;width:74px;height:74px"><svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37.0" cy="37.0" r="33.50" fill="none" stroke="#EEEAE4" stroke-width="7"/><circle cx="37.0" cy="37.0" r="33.50" fill="none" stroke="#2F5446" stroke-width="7" stroke-linecap="round" stroke-dasharray="130.50 210.49" transform="rotate(-90 37.0 37.0)"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="big" style="font-size:18px">$312</div></div></div><div class="tl">Budget this week</div><div class="xs sub" style="margin-top:-3px">$188 left of $500</div></div><div class="ft" style="position:relative"><div style="position:relative;width:74px;height:74px"><svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37.0" cy="37.0" r="33.50" fill="none" stroke="#EEEAE4" stroke-width="7"/><circle cx="37.0" cy="37.0" r="33.50" fill="none" stroke="#C98F7B" stroke-width="7" stroke-linecap="round" stroke-dasharray="63.15 210.49" transform="rotate(-90 37.0 37.0)"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="big" style="font-size:18px">1h30</div></div></div><div class="tl">Free time today</div><div class="xs sub" style="margin-top:-3px">Longest gap 12 to 1</div></div><div class="ft" style="position:relative"><div style="position:relative;width:74px;height:74px"><svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37.0" cy="37.0" r="33.50" fill="none" stroke="#EEEAE4" stroke-width="7"/><circle cx="37.0" cy="37.0" r="33.50" fill="none" stroke="#A58DB5" stroke-width="7" stroke-linecap="round" stroke-dasharray="126.29 210.49" transform="rotate(-90 37.0 37.0)"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="big" style="font-size:20px">3<span class="faint" style="font-size:14px">/5</span></div></div></div><div class="tl">Goals moved</div><div class="xs sub" style="margin-top:-3px">You and Health to go</div></div></div>
+</div>
+<div class="card" style="gap:10px;position:relative">
+  
+  <div class="wl">worth a look…</div>
+  <div class="dotl sm"><div><b style="font-weight:600">Sunday</b> <span class="sub">has no breathing room: 9 to 6 back to back. Want me to find 15 minutes?</span></div></div>
+  <div class="dotl sm"><div><b style="font-weight:600">Groceries</b> <span class="sub">are $18 over the weekly plan after two big shops.</span></div></div>
+</div>
+<div class="card" style="position:relative">
+  
+  <div class="eb">Your load this week</div>
+  <svg width="326" height="142" viewBox="0 0 326 142" aria-hidden="true"><line x1="0" y1="120" x2="326" y2="120" stroke="#E0D9CF"/><text x="23.0" y="72.0" text-anchor="middle" font-size="10" fill="#645D56" font-family="Inter">4</text><rect x="8" y="76.0" width="30" height="44.0" rx="5" fill="#2F5446"/><text x="23.0" y="136" text-anchor="middle" font-size="9.5" letter-spacing=".08em" fill="#645D56" font-family="Inter">SAT</text><text x="69.0" y="17.0" text-anchor="middle" font-size="10" fill="#645D56" font-family="Inter">9</text><rect x="54" y="21.0" width="30" height="99.0" rx="5" fill="#23201D"/><text x="69.0" y="136" text-anchor="middle" font-size="9.5" letter-spacing=".08em" fill="#645D56" font-family="Inter">SUN</text><text x="115.0" y="50.0" text-anchor="middle" font-size="10" fill="#645D56" font-family="Inter">6</text><rect x="100" y="54.0" width="30" height="66.0" rx="5" fill="#DCE5EC"/><text x="115.0" y="136" text-anchor="middle" font-size="9.5" letter-spacing=".08em" fill="#645D56" font-family="Inter">MON</text><text x="161.0" y="39.0" text-anchor="middle" font-size="10" fill="#645D56" font-family="Inter">7</text><rect x="146" y="43.0" width="30" height="77.0" rx="5" fill="#DCE5EC"/><text x="161.0" y="136" text-anchor="middle" font-size="9.5" letter-spacing=".08em" fill="#645D56" font-family="Inter">TUE</text><text x="207.0" y="61.0" text-anchor="middle" font-size="10" fill="#645D56" font-family="Inter">5</text><rect x="192" y="65.0" width="30" height="55.0" rx="5" fill="#DCE5EC"/><text x="207.0" y="136" text-anchor="middle" font-size="9.5" letter-spacing=".08em" fill="#645D56" font-family="Inter">WED</text><text x="253.0" y="83.0" text-anchor="middle" font-size="10" fill="#645D56" font-family="Inter">3</text><rect x="238" y="87.0" width="30" height="33.0" rx="5" fill="#DCE5EC"/><text x="253.0" y="136" text-anchor="middle" font-size="9.5" letter-spacing=".08em" fill="#645D56" font-family="Inter">THU</text><text x="299.0" y="50.0" text-anchor="middle" font-size="10" fill="#645D56" font-family="Inter">6</text><rect x="284" y="54.0" width="30" height="66.0" rx="5" fill="#DCE5EC"/><text x="299.0" y="136" text-anchor="middle" font-size="9.5" letter-spacing=".08em" fill="#645D56" font-family="Inter">FRI</text></svg>
+  <div class="sm sub">Sunday is the fullest day with 9 things and no gap longer than 20 minutes. Thursday is the light one, a good day for the car service.</div>
+</div><div class="dock"><div class="capture" style="padding-left:20px;gap:4px"><span>Drop a thought, or ask</span><div aria-label="Add a photo" style="flex:none;width:42px;height:42px;border-radius:21px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><div class="mic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1880}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Life dashboard: a goal and its tasks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=Inter:wght@400..600&amp;display=swap">
+<style>
+body{margin:0}
+.scr{width:390px;box-sizing:border-box;background:#FAF8F5;color:#23201D;font-family:'Inter',system-ui,sans-serif;font-size:14.5px;line-height:1.4;padding:56px 18px 24px;display:flex;flex-direction:column;gap:16px}
+.eb{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#645D56}
+.h1{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:34px;line-height:38px;letter-spacing:-.6px}
+.h2{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:26px;line-height:30px;letter-spacing:-.4px}
+.h3{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:19px;line-height:24px}
+.h1 i,.h2 i,.h3 i{font-style:italic}
+.sub{color:#645D56}.faint{color:#8C847B}.sm{font-size:12.5px}.xs{font-size:11.5px}
+.card{background:#FFFDFA;border:1px solid #ECE5DB;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.tile{background:#FFFDFA;border:1px solid #ECE5DB;border-radius:18px;padding:12px 8px 11px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.tile.hl{background:#F5EBCF;border:1.5px solid #23201D}
+.tl{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#645D56;line-height:12px}
+.big{font-family:'Fraunces',Georgia,serif;font-size:24px;line-height:26px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px}
+.app{display:flex;flex-direction:column;align-items:center;gap:7px}
+.ic{position:relative;width:54px;height:54px;border-radius:17px;display:flex;align-items:center;justify-content:center;border:1px solid #ECE5DB;background:#FFFFFF}
+.ic.sel{border:1.5px solid #23201D}
+.badge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#23201D;color:#fff;font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.badge.dot{background:#B98676}
+.chip{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:5px;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.c-over{background:#F0DFD8;color:#86452F}.c-today{background:#DCE5EC;color:#2E4A60}.c-input{background:#F5EBCF;color:#6B5520}.c-wait{background:#EEEAE4;color:#645D56}
+.circle{flex:none;width:20px;height:20px;border-radius:10px;border:1.5px solid #8C847B;box-sizing:border-box}
+.item{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-top:1px solid #F0EBE4}
+.item:first-child{border-top:none;padding-top:2px}
+.item .t{font-weight:500}
+.pill{display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:16px;border:1px solid #CFC7BC;font-size:12.5px;white-space:nowrap}
+.pill.on{background:#23201D;border-color:#23201D;color:#fff}
+.pill.g{background:#2F5446;border-color:#2F5446;color:#fff}
+.bar{height:8px;border-radius:4px;background:#EEEAE4;overflow:hidden}
+.fill{height:100%;border-radius:4px}
+.wl{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:21px}
+.dotl{display:flex;gap:10px;align-items:flex-start}
+.dotl::before{content:"";flex:none;width:7px;height:7px;border-radius:4px;background:#B98676;margin-top:7px}
+.capture{display:flex;align-items:center;gap:10px;height:56px;padding:0 6px 0 20px;border-radius:28px;background:#EEEAE4}
+.capture span{flex:1;color:#8C847B;font-size:15px}
+.mic{width:44px;height:44px;border-radius:22px;background:#2F5446;display:flex;align-items:center;justify-content:center}
+.tabs{display:flex;gap:2px;margin:0 -18px;padding:0 10px 8px;border-bottom:1px solid #ECE5DB}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 0 7px;border-radius:14px;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#645D56}
+.tab.on{background:#F5EBCF;color:#23201D}
+.top{display:flex;align-items:center;justify-content:space-between}
+.round{width:40px;height:40px;border-radius:20px;background:#EEEAE4;display:flex;align-items:center;justify-content:center}
+.a-work{background:#DDE6DA}.a-kids{background:#DCE5EC}.a-you{background:#F0DFD8}.a-home{background:#F1E6D0}.a-health{background:#E9E0EC}
+.tag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11px;font-weight:500;color:#4E4842}
+
+.sticky{position:sticky;top:0;z-index:5;margin:-56px -18px 0;padding:52px 18px 0;background:#FAF8F5;box-shadow:0 10px 14px -14px rgba(35,32,29,.35)}
+.tabs2{position:relative;display:flex;gap:2px;margin:10px -18px 0;padding:0 10px 8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-bottom:1px solid #ECE5DB;-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
+.tabs2::-webkit-scrollbar{display:none}
+.scr{overflow-x:clip}
+.tb{flex:none;scroll-snap-align:start;width:61px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 0 7px;border-radius:14px;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#645D56;position:relative}
+.tb.on{background:#F5EBCF;color:#23201D}
+.tb .badge{top:2px;right:8px;min-width:16px;height:16px;font-size:9.5px}
+.due{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid #ECE5DB;font-size:13.5px}
+.due:first-child{border-top:none}
+.ft{background:#FFFDFA;border:1px solid #ECE5DB;border-radius:20px;padding:14px 12px 13px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.lg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 9px;font-size:11px;color:#645D56}
+.lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+.minus{position:absolute;top:-8px;left:-8px;width:22px;height:22px;border-radius:11px;background:#23201D;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;font-weight:500;z-index:2}
+.edit{position:relative;outline:1.5px dashed #B9AFA3;outline-offset:3px;border-radius:20px}
+.grip{position:absolute;top:-11px;right:14px;color:#8C847B;background:#FAF8F5;border-radius:6px;padding:2px 3px;line-height:0}
+.dock{position:sticky;bottom:0;z-index:5;margin:auto -18px -24px;padding:10px 18px 24px;background:#FAF8F5;box-shadow:0 -10px 14px -14px rgba(35,32,29,.35)}
+.addt{border:1.5px dashed #B9AFA3;border-radius:20px;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background:transparent}
+
+.tl-grid{position:relative;margin-top:4px}
+.hr{height:40px;border-top:1px solid #F0EBE4;box-sizing:border-box}
+.hr.h{border-top-color:#E0D9CF}
+.hr span{display:block;margin-top:-8px;width:44px;font-size:11.5px;color:#645D56;background:#FAF8F5}
+.hr.h span{margin-top:-9px;font-size:12.5px;font-weight:500}
+.bd,.ev{position:absolute;top:calc(var(--s)*40px + 1px);height:calc(var(--l)*40px - 2px);left:52px;right:0;border-radius:10px;box-sizing:border-box}
+.bd{padding:7px 10px;display:flex;justify-content:flex-end;font-size:11.5px;font-weight:500;color:#4E4842}
+.ev{padding:0 12px;display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:500;overflow:hidden}
+.ev.in{left:58px;right:60px;top:calc(var(--s)*40px + 5px);height:calc(var(--l)*40px - 8px);background:transparent;border:1.5px solid rgba(78,72,66,.28);border-radius:9px;padding:0 12px 0 8px}
+.ev.tall{align-items:flex-start;padding-top:9px}
+.ev.in.tall{padding-top:6px}
+.ev.tall .tt{white-space:normal;line-height:19px}
+.ev .tt{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev .ar{flex:none;font-size:11.5px;font-weight:500;color:#4E4842}
+.ev.done .tt{color:#8C847B}
+.ev.sg{border:1.5px dashed #B98676;background:#F8EEEA;font-weight:400;font-size:14px;color:#4E4842}
+.ev.short{font-size:13px;gap:7px}
+.ev.short .circle{width:16px;height:16px}
+.lk{flex:none;font-size:11px;font-weight:600;padding:3px 8px;border-radius:7px;background:rgba(255,255,255,.65);color:#23201D;white-space:nowrap}
+.tk{flex:none;width:20px;height:20px;border-radius:10px;background:#2F5446;display:flex;align-items:center;justify-content:center}
+.fr{position:absolute;left:62px;top:calc(var(--s)*40px + 11px);font-size:12.5px;color:#8C847B}
+.nw{position:absolute;left:46px;right:0;top:calc(var(--s)*40px - 1px);height:2px;border-radius:1px;background:#2F5446;z-index:3}
+.nw::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:5px;background:#2F5446}
+.td{display:flex;align-items:center;gap:11px;min-height:44px;padding:4px 0;border-top:1px solid #F0EBE4;font-size:14.5px;font-weight:500}
+.td:first-child{border-top:none}
+.td.done .x{color:#8C847B}
+.sum{display:flex;gap:6px;flex-wrap:wrap}
+.sum span{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:14px;background:#EEEAE4;font-size:12.5px;color:#4E4842}
+.daynav{display:flex;align-items:center;gap:6px}
+.daynav .round{width:32px;height:32px}
+</style>
+</helmet>
+<div class="scr" style="width:390px;min-height:1080px">
+<div class="sticky">
+  <div class="between"><div class="row" style="gap:10px"><div class="round" style="width:36px;height:36px"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></div><div class="h3" style="font-size:21px">Mental <i>Offload</i></div></div><span class="pill" style="height:30px">Edit</span></div>
+  <div class="tabs2"><div class="tb"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Home</div><div class="tb"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Today<div class="badge">2</div></div><div class="tb"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M16 14h0.5M8 17h2M12 17h2"/></svg>Week</div><div class="tb"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M16 12.5h2"/><path d="M3 9.5h18"/></svg>Money<div class="badge dot">!</div></div><div class="tb on"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Life</div><div class="tb"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg>Lists<div class="badge">6</div></div><div class="tb"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/></svg>Meals</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+  <div class="row" style="gap:8px"><span class="tag a-work">Work</span><span class="xs sub">Goal · by February</span></div>
+  <h1 class="h1">Launch the <i>business plan</i></h1>
+  <div class="sub" style="font-size:15px;line-height:22px">5 of 14 tasks done. Next is the pricing page, booked for Tuesday at 10.</div>
+  <div class="bar" style="height:10px;border-radius:5px"><div class="fill" style="width:36%;background:#8FA987;border-radius:5px"></div></div>
+</div>
+<div class="card" style="gap:4px">
+  <div class="between"><div class="eb">Tasks for this goal</div><div class="xs sub">9 to go</div></div>
+  <div>
+    <div class="item" style="align-items:center"><div class="circle" style="width:18px;height:18px"></div><div style="flex:1;min-width:0"><div class="t" style="">Draft the pricing page</div><div class="xs sub" style="margin-top:2px">Tue 10:00 · on the calendar</div></div></div>
+    <div class="item" style="align-items:center"><div class="circle" style="width:18px;height:18px"></div><div style="flex:1;min-width:0"><div class="t" style="">Ask Anna to read the plan</div><div class="xs sub" style="margin-top:2px">Thu · to-do for that day</div></div></div>
+    <div class="item" style="align-items:center"><div class="circle" style="width:18px;height:18px"></div><div style="flex:1;min-width:0"><div class="t" style="">Pick a name for the offer</div><div class="xs sub" style="margin-top:2px">no day yet</div></div></div>
+    <div class="item" style="align-items:center"><div class="tk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div style="flex:1;min-width:0"><div class="t" style="color:#8C847B">Write the one-page summary</div><div class="xs sub" style="margin-top:2px">done Monday</div></div></div>
+  </div>
+  <div class="row xs" style="gap:5px;font-weight:600;padding:8px 0 2px"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Add a task to this goal</div>
+</div>
+<div class="card" style="gap:8px;background:#FBF5E6;border-color:#EFE3C4">
+  <div class="eb">Claude suggests next</div>
+  <div class="sm sub">Three small steps that would move this forward. Tap one to add it.</div>
+  <div class="row" style="gap:6px;flex-wrap:wrap"><span class="pill" style="height:30px">+ List three competitors</span><span class="pill" style="height:30px">+ Price the first offer</span><span class="pill" style="height:30px">+ Book an hour to plan the launch</span></div>
+</div>
+<div class="dock"><div class="capture" style="padding-left:20px;gap:4px"><span>Drop a thought, or ask</span><div aria-label="Add a photo" style="flex:none;width:42px;height:42px;border-radius:21px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><div class="mic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></div></div></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
