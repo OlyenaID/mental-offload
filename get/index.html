@@ -214,10 +214,12 @@ section{padding-block:56px}
 .pricetag{font-size:15px;color:var(--sub)}
 .pricetag s{color:var(--faint)}
 .pricetag b{font-family:var(--display);font-weight:600;font-size:22px;color:var(--ink)}
-.buy{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.buy{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
 .buy-price{text-align:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .buy-price .was{color:var(--faint);text-decoration:line-through;font-size:18px}
 .buy-price .pnow{font-family:var(--display);font-size:64px;line-height:1}
+.ribbon{position:absolute;top:38px;right:-66px;width:260px;transform:rotate(45deg);background:#B4553B;color:#fff;text-align:center;padding:9px 0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 6px 14px -8px rgba(35,32,29,.5);z-index:1}
+body.after-deal .ribbon{display:none}
 .buy-price .until{font-family:var(--display);font-style:italic;font-size:22px;color:#86452F;margin-top:6px}
 .buy-price .once{font-size:14px;color:var(--sub);margin-top:10px}
 .incl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
@@ -305,7 +307,7 @@ footer .mark{font-size:18px;color:var(--ink);display:block;margin-bottom:6px}
       <img class="bio-photo" src="/waitlist/img/olga.jpg" alt="Olga on the porch with her toddler and her dog" width="640" height="800">
       <p>Hi, I’m Olga, a toddler mum building a business in about 20 hours a week. I built this for me. I didn’t plan to launch a digital product. I was working on my consulting and my community. I needed more mental space and focus. So I built this Mental Offload system to make my own life easier. Then I realised it is <b class="hl">life-changing</b>, and I had to share it with other mums.</p>
     </div>
-    <div class="hero-cta"><a class="btn" href="#buy">Get yours</a><span class="pricetag deal"><s>$49</s> <b>$37</b> until 15 December</span><span class="pricetag full"><b>$49</b></span></div>
+    <div class="hero-cta"><a class="btn" href="#buy">Get yours</a></div>
   </div>
 
   <!-- The demo video goes here when it's ready (30 to 60s: "out of nappies" landing in Shopping, then the brief and the week).
@@ -469,8 +471,9 @@ footer .mark{font-size:18px;color:var(--ink);display:block;margin-bottom:6px}
       <h2>Your Mental Offload system, <i>ready tonight.</i></h2>
     </div>
     <div class="buy">
+      <div class="ribbon deal">Only till 15 Dec</div>
       <div class="buy-price">
-        <div class="deal"><div class="was">$49</div><div class="pnow">$37</div><div class="until">until 15 December</div></div>
+        <div class="deal"><div class="was">$49</div><div class="pnow">$37</div></div>
         <div class="full"><div class="pnow">$49</div></div>
         <div class="once">One payment. No subscription.</div>
       </div>
@@ -482,7 +485,7 @@ footer .mark{font-size:18px;color:var(--ink);display:block;margin-bottom:6px}
       </ul>
       <!-- Checkout: Kit Commerce product -->
       <a class="btn buy-btn" id="checkout" href="https://mental-offload.kit.com/products/mental-offload-v1">Get Mental Offload<span class="deal"> · $37</span><span class="full"> · $49</span></a>
-      <p class="form-note">Runs inside Claude, so you’ll need a paid Claude plan. After you pay, you get an email with your download and how to add it to Claude.</p>
+      <p class="form-note">Runs inside Claude, so you’ll need a paid Claude plan. After you pay, you download the kit and the setup guide straight away.</p>
     </div>
 
     <details class="alt" id="other">
@@ -530,7 +533,7 @@ footer .mark{font-size:18px;color:var(--ink);display:block;margin-bottom:6px}
     <div class="faq">
       <details class="qa">
         <summary><span>How do I get it after I pay?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <div class="qa-a"><p>You get an email with your download and a short guide. You add it to Claude once, then Claude walks you through the setup.</p></div>
+        <div class="qa-a"><p>Right after you pay, you download the kit and the setup guide. The guide has every step: you add it to Claude once, then Claude walks you through the setup.</p></div>
       </details>
       <details class="qa">
         <summary><span>Do I need a paid Claude plan?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
